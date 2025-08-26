@@ -1,0 +1,46 @@
+<script>
+  function validateForm() {
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+    const passwordMsg = document.getElementById("password-msg");
+    const confirmMsg = document.getElementById("confirm-msg");
+
+    let valid = true;
+
+    // Reset messages
+    passwordMsg.textContent = "";
+    confirmMsg.textContent = "";
+    passwordMsg.className = "error";
+    confirmMsg.className = "error";
+
+    // Password strength check
+    if (password.length < 6) {
+      passwordMsg.textContent = "Password must be at least 6 characters.";
+      valid = false;
+    } else if (!/[A-Z]/.test(password)) {
+      passwordMsg.textContent = "Password must contain at least one uppercase letter.";
+      valid = false;
+    } else if (!/[0-9]/.test(password)) {
+      passwordMsg.textContent = "Password must contain at least one number.";
+      valid = false;
+    } else {
+      passwordMsg.textContent = "✅ Strong password.";
+      passwordMsg.className = "success";
+    }
+
+    // Confirm password check
+    if (password !== confirmPassword) {
+      confirmMsg.textContent = "Passwords do not match.";
+      valid = false;
+    } else if (confirmPassword !== "") {
+      confirmMsg.textContent = "✅ Passwords match.";
+      confirmMsg.className = "success";
+    }
+
+    // Redirect if valid
+    if (valid) {
+      alert("✅ Account created successfully!");
+      window.location.href = "index.html"; // redirects to login page
+    }
+  }
+</script>
